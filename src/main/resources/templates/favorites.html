@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Избранные заметки — Mini Notion</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <script th:src="@{/js/theme.js}" defer></script>
+</head>
+
+<body>
+<h1>⭐ Избранные заметки</h1>
+
+<a href="/notes" class="btn">← Назад к заметкам</a>
+
+<p th:if="${notes.size() == 0}" style="color: gray; margin-top: 20px;">
+    Нет избранных заметок.
+</p>
+
+<div th:each="note : ${notes}"
+     th:class="'note-card ' + (${note.favorite} ? 'favorite' : '')">
+
+    <h2 th:text="${note.title}"></h2>
+
+    <div class="actions">
+
+        <a th:href="@{'/view/' + ${note.id}}" class="btn">Открыть</a>
+
+        <form th:action="@{'/favorite/' + ${note.id}}" method="post" style="display:inline;">
+            <button type="submit" class="btn">★ Убрать</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

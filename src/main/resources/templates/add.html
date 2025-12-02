@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить заметку — Mini Notion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/theme.js}" defer></script>
+</head>
+<body>
+<div class="form-container">
+    <h1>Новая заметка</h1>
+
+    <form th:action="@{/add}" method="post">
+        <label for="title">Заголовок</label>
+        <input id="title" type="text" name="title" placeholder="Введите заголовок заметки" required/>
+
+        <label for="content">Содержимое (Markdown поддерживается)</label>
+        <textarea id="content" name="content" placeholder="Напишите вашу заметку..." required></textarea>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a th:href="@{/notes}" class="btn">Отмена</a>
+        </div>
+    </form>
+
+    <p class="tip">
+        💡 Можно использовать базовый <b>Markdown</b>: заголовки `#`, списки `-`, **жирный** и т. п.
+    </p>
+</div>
+</body>
+</html>

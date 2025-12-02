@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/theme.js}" defer></script>
+
+    <title>Заметки</title>
+</head>
+<body>
+
+<h1>Мои заметки</h1>
+
+<a th:href="@{/add}" class="btn">➕ Добавить заметку</a>
+<!--кнопка перехода в избранное-->
+<a href="/favorites" class="btn btn-warning">⭐ Избранные</a>
+
+
+<form method="get" action="/notes" style="margin: 20px 0;">
+    <input type="text" name="search" placeholder="Поиск..."
+           th:value="${searchText}" style="padding: 8px; width: 250px;">
+    <button type="submit" class="btn">Найти</button>    
+</form>
+
+<p th:if="${message}" th:text="${message}" style="color: red; font-weight: bold;"></p>
+
+<div th:each="note : ${notes}" class="note-card">
+
+    <h2 th:text="${note.title}"></h2>
+
+    <p class="date" th:text="'Создано: ' + ${note.formattedDate}"></p>
+
+    <div class="actions">
+
+        <a th:href="@{'/view/' + ${note.id}}" class="btn">Открыть</a>
+
+        <form th:action="@{'/favorite/' + ${note.id}}" method="post" style="display:inline;">
+            <button type="submit" class="btn"
+                    th:text="${note.favorite} ? '★ Убрать из избранного' : '☆ В избранное'">
+            </button>
+        </form>
+
+        <a th:href="@{'/edit/' + ${note.id}}" class="btn">Редактировать</a>
+
+        <a th:href="@{'/delete/' + ${note.id}}" class="button"
+           onclick="return confirm('Удалить заметку «' + [[${note.title}]] + '»?');">
+            Удалить
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

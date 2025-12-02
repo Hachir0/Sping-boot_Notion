@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${note.title}">Заметка</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/theme.js}" defer></script>
+</head>
+<body>
+<div class="note">
+    <h1 th:text="${note.title}"></h1>
+    <div th:utext="${htmlContent}"></div>
+
+    <div style="margin-top:20px;">
+        <p>Создано: <span th:text="${note.formattedDate}"></span></p>
+
+        <a th:href="@{'/edit/' + ${note.id}}" class="button">Редактировать</a>
+        <a th:href="@{'/delete/' + ${note.id}}"
+           onclick="return confirm('Удалить заметку?');"
+           class="button">Удалить</a>
+        <a href="/notes" class="button">Назад</a>
+    </div>
+</div>
+
+
+<div th:if="${note == null}">
+    <p>Заметка не найдена.</p>
+    <a href="/notes" class="button">Назад</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать заметку — Mini Notion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/theme.js}" defer></script>
+</head>
+<body>
+<div class="form-container">
+    <h1>Редактировать заметку</h1>
+
+    <form th:action="@{'/edit/' + ${note.id}}" method="post">
+        <label for="title">Заголовок</label>
+        <input id="title" type="text" name="title" th:value="${note.title}" required/>
+
+        <label for="content">Содержимое</label>
+        <textarea id="content" name="content" th:text="${note.content}" required></textarea>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+            
+            <a th:href="@{'/delete/' + ${note.id}}" class="btn" 
+               onclick="return confirm('Удалить заметку «' + [[${note.title}]] + '»?');">Удалить</a>
+            
+            <a th:href="@{/notes}" class="btn">Отмена</a>
+            
+        </div>
+    </form>
+</div>
+</body>
+</html>
